@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e1c">
+<title>نبض | سامانه هوشمند تحلیل آریتمی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#080d19;--panel:#101a2c;--panel2:#142239;--line:#263750;--muted:#8da2bd;--text:#eef5ff;--cyan:#55d9e8;--blue:#7197ff;--green:#40d6a2;--red:#ff6d83;--gold:#f4c56b;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#18385b 0,transparent 35%),radial-gradient(ellipse at 0% 50%,#142441 0,transparent 30%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:26px 28px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#48e0e8,#577bff);display:grid;place-items:center;box-shadow:0 8px 30px #36c8db35}.logo svg{width:27px}.brand h1{font-size:21px;margin:0;font-weight:900;letter-spacing:-.5px}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:10px;align-items:center}.pill{border:1px solid var(--line);background:#111d30;color:#c9d8ec;padding:9px 14px;border-radius:30px;font-size:12px}.pill.live:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:8px;box-shadow:0 0 10px var(--green)}
+.hero{display:grid;grid-template-columns:1.45fr .75fr;gap:18px;margin-bottom:18px}.hero-main,.hero-side,.panel,.stat{background:linear-gradient(145deg,#14243aee,#0e192aee);border:1px solid #2a3d58;border-radius:var(--radius);box-shadow:0 18px 55px #0003}.hero-main{padding:28px 30px;position:relative;overflow:hidden}.hero-main:after{content:'ECG';position:absolute;left:15px;bottom:-30px;font-size:130px;font-weight:900;color:#ffffff06;letter-spacing:-8px}.eyebrow{font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:1.2px}.hero h2{font-size:clamp(23px,3vw,37px);line-height:1.5;margin:8px 0 8px;font-weight:900}.hero h2 span{background:linear-gradient(90deg,#58e0e5,#91a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-main p{color:#a8bad1;max-width:680px;font-size:13px;line-height:2;margin:0}.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:13px}.side-title{font-size:12px;color:var(--muted)}.big-number{font-size:34px;font-weight:900;color:var(--cyan);line-height:1.2}.side-note{font-size:11px;color:#91a6c0;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat{padding:17px 19px}.stat .label{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:24px;margin-top:6px}.stat small{font-size:10px;color:#7890ad}
+.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,.65fr);gap:18px;align-items:start}.panel{padding:23px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.panel-head h3{margin:0;font-size:16px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.tag{font-size:10px;padding:6px 10px;border-radius:20px;background:#17364a;color:var(--cyan);border:1px solid #24506a}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:17px}.tab{border:1px solid var(--line);background:#0d1727;color:#9eb0c7;padding:8px 13px;border-radius:12px;font-size:11px}.tab.active{background:#18374c;border-color:#34788a;color:#70e7ee}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{background:#0c1626;border:1px solid #23364e;border-radius:14px;padding:12px 13px;transition:.2s}.field:focus-within{border-color:#4ccbd7;box-shadow:0 0 0 3px #4ccbd714}.field label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#dce8f7;margin-bottom:8px}.unit{color:#7189a7;font-size:9px;white-space:nowrap}.field input{width:100%;background:transparent;border:0;outline:0;color:#fff;font-size:15px;font-weight:700;direction:ltr;text-align:right}.field .range{font-size:9px;color:#657d9b;margin-top:5px;direction:ltr;text-align:left}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:800;font-size:12px;transition:.2s}.btn.primary{background:linear-gradient(110deg,#4bd5dc,#688cff);color:#07111d;box-shadow:0 8px 25px #54cbdc2b}.btn.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#1a2a40;color:#c6d6e9;border:1px solid #304763}.btn.ghost{background:transparent;color:#8da4c0;border:1px solid #293c55}
+.result-panel{position:sticky;top:16px}.result-visual{border:1px solid #2c4660;border-radius:18px;background:radial-gradient(circle at 50% 20%,#1b3b54,#0c1728 65%);padding:22px;text-align:center;overflow:hidden}.gauge{width:178px;height:178px;margin:2px auto 12px;position:relative}.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}.gauge circle{fill:none;stroke-width:10}.gauge .track{stroke:#263951}.gauge .progress{stroke:var(--cyan);stroke-linecap:round;stroke-dasharray:440;stroke-dashoffset:440;transition:stroke-dashoffset .8s ease,stroke .4s}.gauge-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}.gauge-center strong{font-size:33px;font-weight:900}.gauge-center span{font-size:10px;color:#91a7c1}.result-state{font-size:20px;font-weight:900;margin:5px 0}.result-desc{font-size:11px;color:#9db2ca;line-height:1.9;max-width:300px;margin:auto}.placeholder{color:#9db2ca}
+.result-details{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.mini{padding:13px;border:1px solid #263a53;background:#0c1728;border-radius:13px}.mini span{display:block;color:#8299b5;font-size:10px}.mini strong{font-size:17px;display:block;margin-top:4px}.insight{margin-top:13px;padding:14px;border-radius:14px;background:#13243a;border:1px solid #2a405d;font-size:11px;line-height:1.9;color:#b8c9dd}.insight b{color:#e8f5ff}.notice{margin-top:13px;font-size:10px;line-height:1.9;color:#8096b1}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.chartbox{background:#0c1728;border:1px solid #263950;border-radius:15px;padding:16px}.chart-title{font-size:12px;font-weight:700;margin-bottom:13px}.barrow{display:grid;grid-template-columns:105px 1fr 35px;align-items:center;gap:8px;margin:11px 0;font-size:10px;color:#a8bad0}.bar{height:7px;background:#20334c;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#51d9df,#758cff)}
+.history{width:100%;border-collapse:collapse;font-size:10px}.history th,.history td{padding:10px 7px;border-bottom:1px solid #23364d;text-align:right}.history th{color:#8299b5;font-weight:600}.history td{color:#d9e5f4}.badge{padding:4px 8px;border-radius:20px;font-size:9px}.badge.yes{background:#492432;color:#ff91a4}.badge.no{background:#153e38;color:#69e0b9}
+.footer{text-align:center;color:#657d9b;font-size:10px;margin-top:28px;line-height:2}
+@media(max-width:900px){.hero,.workspace{grid-template-columns:1fr}.result-panel{position:static}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.shell{padding:17px 13px 40px}.topbar{align-items:flex-start}.top-actions .pill:not(.live){display:none}.hero-main{padding:22px}.panel{padding:16px}.fields{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}}
+
+/* NEBZ PRO upgrade */
+.pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.pro-statline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pro-kpi{padding:12px;border-radius:13px;background:#0b1728;border:1px solid #253b55}
+.pro-kpi span{display:block;color:#8299b5;font-size:10px}.pro-kpi b{display:block;font-size:18px;margin-top:5px}
+.chart-card{padding:16px;border-radius:15px;background:#0b1728;border:1px solid #253b55;margin-top:12px}
+.chart-card h4{margin:0 0 13px;font-size:12px}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut{width:128px;height:128px;border-radius:50%;position:relative;flex:0 0 auto}
+.donut:after{content:'';position:absolute;inset:24px;border-radius:50%;background:#0b1728;border:1px solid #243750}
+.donut-center{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font-weight:900;font-size:18px}
+.legend{display:grid;gap:9px;font-size:11px;color:#a9bbd0}.legend span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:3px;margin-left:8px;background:var(--c)}
+.metric-bars{display:grid;gap:11px}.metric-row{display:grid;grid-template-columns:110px 1fr 42px;gap:9px;align-items:center;font-size:10px;color:#a9bbd0}.metric-track{height:8px;border-radius:20px;background:#20334c;overflow:hidden}.metric-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#51d9df,#758cff)}
+.record-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.record-tools input{min-width:160px;flex:1;background:#0b1728;border:1px solid #2a405b;border-radius:11px;padding:10px 12px;color:#fff;outline:none;font:inherit;font-size:11px}
+.records-table{width:100%;border-collapse:collapse;font-size:10px;min-width:520px}.records-table th,.records-table td{padding:11px 8px;border-bottom:1px solid #263950;text-align:right}.records-table th{color:#8098b5}.records-table td{color:#d7e5f5}
+.table-action{border:1px solid #38516e;background:#172a41;color:#d6e6f8;border-radius:8px;padding:5px 8px;font-size:10px;margin-left:4px}
+.small-note{font-size:10px;color:#8198b5;line-height:1.9;margin-top:10px}
+#pdfReport{display:none}
+@media(max-width:850px){.pro-grid{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:15mm}
+ body{background:#fff!important;color:#111!important;font-family:Tahoma,sans-serif!important}
+ .shell{display:none!important}#pdfReport{display:block!important;color:#111!important}
+ #pdfReport h1{font-size:22px;margin-bottom:4px}#pdfReport h2{font-size:16px;margin-top:24px;border-bottom:1px solid #bbb;padding-bottom:7px}
+ #pdfReport p,#pdfReport td,#pdfReport th{font-size:11px;line-height:1.8}
+ #pdfReport table{width:100%;border-collapse:collapse}#pdfReport td,#pdfReport th{border:1px solid #bbb;padding:6px;text-align:right}
+ #pdfReport .print-result{padding:12px;border:1px solid #888;margin:15px 0}
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#071522" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg></div><div><h1>نِبض <span style="color:#5bdce4">/</span> N E B Z</h1><p>سامانه تحلیلی غربالگری آریتمی قلب</p></div></div>
+ <div class="top-actions"><span class="pill live">موتور تحلیل آماده</span><span class="pill">نسخه نمایشی ۱.۰</span></div>
+</header>
+<section class="hero">
+ <div class="hero-main"><div class="eyebrow">CARDIAC INTELLIGENCE • MODEL-BASED SCREENING</div><h2>از داده‌های قلبی تا <span>بینش هوشمند</span></h2><p>مقادیر بیمار را وارد کن، تحلیل مدل را اجرا کن و نتیجه را همراه با سطح اطمینان و مرور شاخص‌های ورودی ببین. تجربه‌ای تعاملی برای بررسی الگوهای مرتبط با آریتمی.</p></div>
+ <div class="hero-side"><div class="side-title">داده‌های مبنای این پنل</div><div class="big-number" id="totalRows">۵٬۰۰۰</div><div class="side-note">رکورد داده‌شده در فایل شما، شامل داده‌های آموزش و آزمون. مدل تعبیه‌شده یک مدل جانشینِ تقریبی از خروجی‌های ثبت‌شده است.</div></div>
+</section>
+<section class="stats">
+ <div class="stat"><div class="label">کل رکوردها</div><strong id="sRows">۵٬۰۰۰</strong><small>داده‌های فایل ورودی</small></div>
+ <div class="stat"><div class="label">بخش آموزش</div><strong id="sTrain">۳٬۹۹۲</strong><small>Training partition</small></div>
+ <div class="stat"><div class="label">بخش آزمون</div><strong id="sTest">۱٬۰۰۸</strong><small>Testing partition</small></div>
+ <div class="stat"><div class="label">تطابق مدل جانشین</div><strong id="sAcc">۹۳٫۳۵٪</strong><small>روی بخش آزمون، نسبت به برچسب پیش‌بینی‌شده فایل</small></div>
+</section>
+<main class="workspace">
+ <section class="panel">
+  <div class="panel-head"><div><h3>ورود اطلاعات بیمار</h3><p>پارامترهای ورودی مطابق ستون‌های فایل داده شما</p></div><span class="tag">۲۰ شاخص ورودی</span></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="fields" id="fields"></div>
+  <div class="form-actions"><button class="btn primary" id="analyze">✦ تحلیل و تشخیص</button><button class="btn secondary" id="sample">پر کردن نمونه</button><button class="btn ghost" id="reset">پاک‌سازی فرم</button></div>
+ </section>
+ <aside class="panel result-panel">
+  <div class="panel-head"><div><h3>نتیجه تحلیل</h3><p>خروجی موتور پیش‌بینی</p></div><span class="tag">LIVE RESULT</span></div>
+  <div class="result-visual">
+   <div class="gauge"><svg viewBox="0 0 160 160"><circle class="track" cx="80" cy="80" r="70"/><circle class="progress" id="gaugeProgress" cx="80" cy="80" r="70"/></svg><div class="gauge-center"><strong id="confidence">—</strong><span>اطمینان مدل</span></div></div>
+   <div class="result-state placeholder" id="resultState">آماده دریافت داده</div><div class="result-desc" id="resultDesc">برای مشاهده نتیجه، اطلاعات بیمار را وارد و روی دکمه تحلیل کلیک کن.</div>
+  </div>
+  <div class="result-details"><div class="mini"><span>کلاس پیش‌بینی‌شده</span><strong id="predClass">—</strong></div><div class="mini"><span>تعداد شاخص‌ها</span><strong>۲۰</strong></div></div>
+  <div class="insight" id="insight"><b>راهنمای تحلیل</b><br>پس از اجرای تحلیل، خلاصه‌ای از نتیجه و چند شاخص اثرگذار در این بخش نمایش داده می‌شود.</div>
+  <div class="notice">این ابزار صرفاً نمونه آموزشی و پژوهشی است؛ تشخیص پزشکی، ارزیابی خطر بالینی یا توصیه درمانی ارائه نمی‌کند. نتیجه باید توسط متخصص و با داده‌های معتبر بررسی شود.</div>
+ </aside>
+</main>
+<section class="bottom-grid">
+ <div class="panel"><div class="panel-head"><div><h3>نمای کلی شاخص‌های ورودی</h3><p>مرور سریع مقادیر ثبت‌شده در فرم</p></div></div><div class="chartbox" id="featureBars"><div class="chart-title">پس از اجرای تحلیل، مقادیر شاخص‌ها اینجا نمایش داده می‌شوند.</div></div></div>
+ <div class="panel"><div class="panel-head"><div><h3>سوابق همین نشست</h3><p>نتایج تحلیل‌های انجام‌شده در این مرورگر</p></div><span class="tag" id="historyCount">۰ مورد</span></div><div style="overflow:auto"><table class="history"><thead><tr><th>زمان</th><th>نتیجه</th><th>اطمینان</th></tr></thead><tbody id="history"><tr><td colspan="3" style="color:#7e93ad;text-align:center">هنوز تحلیلی ثبت نشده است.</td></tr></tbody></table></div></div>
+</section>
+
+<section class="pro-grid">
+ <div class="panel">
+  <div class="panel-head"><div><h3>مرکز آمار و تحلیل داده</h3><p>نمای آماری مجموعه داده ارسالی</p></div><span class="tag">DATA INSIGHTS</span></div>
+  <div class="donut-wrap">
+   <div class="donut" id="actualDonut" style="background:conic-gradient(#4eddb4 0 59.84%,#ff7189 59.84% 100%)"><div class="donut-center">۵٬۰۰۰</div></div>
+   <div class="legend">
+    <span style="--c:#4eddb4">بدون برچسب آریتمی در داده: <b>۲٬۹۹۲</b></span>
+    <span style="--c:#ff7189">دارای برچسب آریتمی در داده: <b>۲٬۰۰۸</b></span>
+   </div>
+  </div>
+  <div class="pro-statline">
+   <div class="pro-kpi"><span>میانگین خروجی اطمینان مدل</span><b>۷۰٫۹٪</b></div>
+   <div class="pro-kpi"><span>کمترین خروجی اطمینان</span><b>۳۴٫۱٪</b></div>
+   <div class="pro-kpi"><span>بیشترین خروجی اطمینان</span><b>۹۸٫۶٪</b></div>
+  </div>
+  <div class="chart-card"><h4>توزیع کلاس پیش‌بینی‌شده در فایل</h4><div class="metric-bars">
+   <div class="metric-row"><span>کلاس صفر</span><div class="metric-track"><i style="width:63.22%"></i></div><b>۳٬۱۶۱</b></div>
+   <div class="metric-row"><span>کلاس یک</span><div class="metric-track"><i style="width:36.78%;background:linear-gradient(90deg,#ff8b9e,#d56e9b)"></i></div><b>۱٬۸۳۹</b></div>
+  </div></div>
+  <div class="small-note">توزیع بالا از ستون‌های arrhythmia و $XF-arrhythmia در فایل ورودی محاسبه شده است. این نمودارها توصیفی‌اند و معیار عملکرد بالینی مدل محسوب نمی‌شوند.</div>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><div><h3>پرونده‌های ذخیره‌شده</h3><p>ذخیره محلی در همین مرورگر و همین دستگاه</p></div><span class="tag">LOCAL RECORDS</span></div>
+  <div class="record-tools">
+   <input id="patientId" placeholder="شناسه بیمار (مثلاً P-1001)" aria-label="شناسه بیمار">
+   <button class="btn primary" id="saveRecord">ذخیره نتیجه فعلی</button>
+  </div>
+  <div class="record-tools">
+   <input id="recordSearch" placeholder="جست‌وجو در شناسه یا نتیجه...">
+   <button class="btn secondary" id="exportCsv">خروجی CSV</button>
+   <button class="btn secondary" id="exportJson">پشتیبان JSON</button>
+   <button class="btn ghost" id="printReport">گزارش PDF / چاپ</button>
+  </div>
+  <div style="overflow:auto"><table class="records-table"><thead><tr><th>شناسه</th><th>زمان</th><th>نتیجه</th><th>اطمینان</th><th>عملیات</th></tr></thead><tbody id="savedRecords"><tr><td colspan="5" style="text-align:center;color:#8299b5">هنوز پرونده‌ای ذخیره نشده است.</td></tr></tbody></table></div>
+  <div class="small-note">اطلاعات پرونده فقط پس از فشردن دکمه ذخیره در localStorage مرورگر ثبت می‌شود. از ذخیره اطلاعات هویتی حساس روی دستگاه مشترک خودداری کنید.</div>
+ </div>
+</section>
+<div id="pdfReport"></div>
+
+<footer class="footer">NEBZ • SMART CARDIAC SCREENING INTERFACE<br>طراحی‌شده بر پایه ساختار و خروجی‌های فایل ارسالی شما</footer>
+</div>
+<script>
+const SCHEMA = [{"key":"heart_rate","label":"ضربان قلب","unit":"bpm","group":"سیگنال قلبی","min":60.0,"max":180.0,"value":120.64388199999999,"step":1},{"key":"pr_interval","label":"فاصله PR","unit":"ms","group":"سیگنال قلبی","min":120.0,"max":220.0,"value":168.6261095,"step":1},{"key":"qrs_duration","label":"مدت QRS","unit":"ms","group":"سیگنال قلبی","min":80.0,"max":160.0,"value":118.768178,"step":1},{"key":"qt_interval","label":"فاصله QT","unit":"ms","group":"سیگنال قلبی","min":350.0,"max":480.0,"value":423.8023195,"step":1},{"key":"rr_variability","label":"تغییرپذیری RR","unit":"ms","group":"سیگنال قلبی","min":20.0,"max":150.0,"value":82.21000699999999,"step":1},{"key":"st_elevation","label":"بالا‌رفتگی ST","unit":"مقیاس داده","group":"سیگنال قلبی","min":1.2e-05,"max":0.4,"value":0.1001615,"step":0.001},{"key":"p_wave_amplitude","label":"دامنه موج P","unit":"مقیاس داده","group":"سیگنال قلبی","min":0.05,"max":0.3,"value":0.1617845,"step":0.001},{"key":"t_wave_inversion","label":"وارونگی موج T","unit":"مقیاس داده","group":"سیگنال قلبی","min":0.0,"max":1.0,"value":0.548225,"step":0.001},{"key":"lf_hf_ratio","label":"نسبت LF/HF","unit":"نسبت","group":"تنظیمات خودکار قلب","min":0.5,"max":3.0,"value":1.8276995,"step":0.1},{"key":"sdnn","label":"شاخص SDNN","unit":"ms","group":"تنظیمات خودکار قلب","min":20.0,"max":120.0,"value":71.63454899999999,"step":1},{"key":"patient_age","label":"سن بیمار","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":0.000104,"max":1.963119,"value":0.33137649999999996,"step":0.1},{"key":"bmi","label":"شاخص توده بدنی","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":0.000378,"max":1.9612,"value":0.34187049999999997,"step":0.1},{"key":"cholesterol","label":"کلسترول","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":8e-05,"max":1.714455,"value":0.33343999999999996,"step":0.1},{"key":"blood_pressure_sys","label":"فشار خون سیستولیک","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":3.6e-05,"max":2.239542,"value":0.3421725,"step":0.1},{"key":"blood_pressure_dia","label":"فشار خون دیاستولیک","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":0.000152,"max":1.827543,"value":0.33719299999999996,"step":0.1},{"key":"smoking_years","label":"سابقه مصرف دخانیات","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":3.1e-05,"max":1.845812,"value":0.344841,"step":0.1},{"key":"fasting_glucose","label":"قند خون ناشتا","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":5.1e-05,"max":2.232802,"value":0.348972,"step":0.1},{"key":"hemoglobin","label":"هموگلوبین","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":7.8e-05,"max":1.724021,"value":0.337408,"step":0.1},{"key":"creatinine","label":"کراتینین","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":6.2e-05,"max":2.147695,"value":0.338488,"step":0.1},{"key":"alt_enzyme","label":"آنزیم ALT","unit":"نرمال‌شده ۰ تا ۱","group":"مشخصات و آزمایش‌ها","min":0.000115,"max":1.644078,"value":0.33487,"step":0.1}];
+const TREE = {"f":8,"t":2.175017,"l":{"f":3,"t":423.68415833,"l":{"f":7,"t":0.359029,"l":{"f":8,"t":1.94939595,"l":{"f":3,"t":420.4445343,"l":{"f":7,"t":0.24639,"l":{"p":0,"confidence":0.8,"n":1},"r":{"p":0,"confidence":1.0,"n":1}},"r":{"p":0,"confidence":0.7333,"n":1}},"r":{"f":3,"t":414.15209961,"l":{"p":1,"confidence":0.65,"n":1},"r":{"p":1,"confidence":1.0,"n":1}}},"r":{"f":8,"t":2.12260604,"l":{"f":6,"t":0.1040065,"l":{"f":3,"t":412.83575439,"l":{"f":7,"t":0.50762549,"l":{"p":0,"confidence":0.8667,"n":1},"r":{"p":0,"confidence":1.0,"n":1}},"r":{"f":4,"t":73.68186569,"l":{"p":0,"confidence":0.5263,"n":1},"r":{"p":0,"confidence":0.9655,"n":1}}},"r":{"f":7,"t":0.451704,"l":{"f":6,"t":0.134813,"l":{"p":0,"confidence":0.8462,"n":1},"r":{"p":0,"confidence":0.9781,"n":1}},"r":{"f":13,"t":1.2256875,"l":{"p":0,"confidence":0.9991,"n":1},"r":{"p":0,"confidence":0.9444,"n":1}}}},"r":{"f":7,"t":0.49035151,"l":{"p":1,"confidence":0.6667,"n":1},"r":{"p":0,"confidence":0.9167,"n":1}}}},"r":{"f":7,"t":0.5130055,"l":{"f":3,"t":431.86923218,"l":{"f":7,"t":0.4263135,"l":{"f":7,"t":0.40284501,"l":{"p":1,"confidence":1.0,"n":1},"r":{"f":0,"t":120.27727127,"l":{"p":1,"confidence":1.0,"n":1},"r":{"p":1,"confidence":0.7333,"n":1}}},"r":{"f":6,"t":0.1714245,"l":{"f":8,"t":1.57450849,"l":{"p":0,"confidence":0.5185,"n":1},"r":{"p":1,"confidence":0.9559,"n":1}},"r":{"p":0,"confidence":1.0,"n":1}}},"r":{"f":16,"t":0.0392165,"l":{"p":1,"confidence":0.8571,"n":1},"r":{"f":7,"t":0.4941705,"l":{"p":1,"confidence":1.0,"n":1},"r":{"f":17,"t":0.3740285,"l":{"p":1,"confidence":1.0,"n":1},"r":{"p":1,"confidence":0.8667,"n":1}}}}},"r":{"f":6,"t":0.160992,"l":{"f":6,"t":0.1322625,"l":{"f":8,"t":1.29406548,"l":{"p":1,"confidence":0.6,"n":1},"r":{"f":17,"t":0.18368699,"l":{"p":1,"confidence":0.8261,"n":1},"r":{"p":1,"confidence":0.9651,"n":1}}},"r":{"f":3,"t":434.88084412,"l":{"f":7,"t":0.67846701,"l":{"p":0,"confidence":0.9231,"n":1},"r":{"p":1,"confidence":0.7619,"n":1}},"r":{"f":7,"t":0.71107352,"l":{"p":1,"confidence":0.8899,"n":1},"r":{"p":0,"confidence":0.6296,"n":1}}}},"r":{"f":3,"t":444.85606384,"l":{"f":7,"t":0.54462948,"l":{"f":3,"t":433.14353943,"l":{"p":0,"confidence":0.98,"n":1},"r":{"p":1,"confidence":0.8421,"n":1}},"r":{"f":6,"t":0.17339899,"l":{"p":0,"confidence":0.8675,"n":1},"r":{"p":0,"confidence":0.9925,"n":1}}},"r":{"f":7,"t":0.65745249,"l":{"p":1,"confidence":1.0,"n":1},"r":{"f":7,"t":0.75527149,"l":{"p":0,"confidence":0.6,"n":1},"r":{"p":0,"confidence":1.0,"n":1}}}}}}},"r":{"f":7,"t":0.54517451,"l":{"f":3,"t":400.09637451,"l":{"p":0,"confidence":0.5333,"n":1},"r":{"f":7,"t":0.50098997,"l":{"f":6,"t":0.2328725,"l":{"p":1,"confidence":1.0,"n":1},"r":{"p":1,"confidence":0.8696,"n":1}},"r":{"f":6,"t":0.189909,"l":{"f":15,"t":0.21481951,"l":{"p":1,"confidence":0.9333,"n":1},"r":{"p":1,"confidence":1.0,"n":1}},"r":{"p":1,"confidence":0.5652,"n":1}}}},"r":{"f":6,"t":0.2080375,"l":{"f":5,"t":0.1827695,"l":{"f":7,"t":0.75038353,"l":{"f":8,"t":2.20593107,"l":{"p":1,"confidence":0.7273,"n":1},"r":{"f":10,"t":0.73648348,"l":{"p":1,"confidence":0.9821,"n":1},"r":{"p":1,"confidence":0.8125,"n":1}}},"r":{"p":1,"confidence":0.6111,"n":1}},"r":{"f":10,"t":0.373468,"l":{"p":0,"confidence":0.7619,"n":1},"r":{"p":1,"confidence":0.6471,"n":1}}},"r":{"f":8,"t":2.29202998,"l":{"p":0,"confidence":0.9583,"n":1},"r":{"p":0,"confidence":0.6842,"n":1}}}}};
+const METRICS = {"rows": 5000, "training": 3992, "testing": 1008, "arrhythmia_rate": 40.2, "model_positive": 1839, "surrogate_acc": 93.35};
+const fa = n => new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1}).format(n);
+const groups = ['سیگنال قلبی','تنظیمات خودکار قلب','مشخصات و آزمایش‌ها'];
+let activeGroup=groups[0], historyItems=[];
+document.getElementById('totalRows').textContent=fa(METRICS.rows);
+document.getElementById('sRows').textContent=fa(METRICS.rows);
+document.getElementById('sTrain').textContent=fa(METRICS.training);
+document.getElementById('sTest').textContent=fa(METRICS.testing);
+document.getElementById('sAcc').textContent=fa(METRICS.surrogate_acc)+'٪';
+function renderTabs(){
+ const el=document.getElementById('tabs');el.innerHTML='';
+ groups.forEach(g=>{const b=document.createElement('button');b.className='tab'+(g===activeGroup?' active':'');b.textContent=g;b.onclick=()=>{activeGroup=g;renderTabs();renderFields()};el.appendChild(b)});
+}
+function renderFields(){
+ const el=document.getElementById('fields');el.innerHTML='';
+ SCHEMA.filter(x=>x.group===activeGroup).forEach(x=>{
+  const wrap=document.createElement('div');wrap.className='field';
+  const label=document.createElement('label');label.innerHTML=`<span>${x.label}</span><span class="unit">${x.unit}</span>`;
+  const input=document.createElement('input');input.type='number';input.id='f_'+x.key;input.min=x.min;input.max=x.max;input.step=x.step;input.value=Number(x.value.toFixed(3));
+  const range=document.createElement('div');range.className='range';range.textContent=`دامنه فایل: ${x.min.toFixed(3)} — ${x.max.toFixed(3)}`;
+  wrap.append(label,input,range);el.appendChild(wrap);
+ });
+}
+function readValues(){
+ const v={};for(const x of SCHEMA){const el=document.getElementById('f_'+x.key);if(!el)continue;const n=Number(el.value);if(el.value===''||!Number.isFinite(n)||n<x.min||n>x.max)throw new Error(`مقدار «${x.label}» باید بین ${x.min.toFixed(3)} و ${x.max.toFixed(3)} باشد.`);v[x.key]=n;}return v;
+}
+function predict(values){
+ let node=TREE;while(node.f!==undefined)node=values[SCHEMA[node.f].key]<=node.t?node.l:node.r;
+ return {prediction:node.p,confidence:node.confidence,samples:node.n};
+}
+function analyze(){
+ try{
+  const v=readValues(),r=predict(v),positive=r.prediction===1;
+  const confidence=Math.round(r.confidence*100);
+  window.lastAnalysis={values:v,positive,confidence,prediction:r.prediction,samples:r.samples,createdAt:new Date().toISOString()};
+  document.getElementById('confidence').textContent=fa(confidence)+'٪';
+  const ring=document.getElementById('gaugeProgress');ring.style.strokeDashoffset=440-(440*confidence/100);ring.style.stroke=positive?'#ff7189':'#4eddb4';
+  const state=document.getElementById('resultState');state.textContent=positive?'الگوی آریتمی شناسایی شد':'الگوی آریتمی شناسایی نشد';state.style.color=positive?'#ff8297':'#61e4bd';state.className='result-state';
+  document.getElementById('resultDesc').textContent=positive?'مدل جانشین، این ورودی را در کلاس دارای برچسب آریتمی قرار داده است. این خروجی به‌تنهایی تشخیص پزشکی نیست.':'مدل جانشین، این ورودی را در کلاس فاقد برچسب آریتمی قرار داده است. نبود پیش‌بینی مثبت، بیماری را رد نمی‌کند.';
+  document.getElementById('predClass').textContent=positive?'۱ • مثبت':'۰ • منفی';
+  document.getElementById('insight').innerHTML=`<b>تفسیر خروجی</b><br>کلاس پیش‌بینی‌شده: ${positive?'آریتمی (۱)':'بدون آریتمی (۰)'}<br>اطمینان برگِ درخت مدل: ${fa(confidence)}٪<br><span style="color:#8da5c0">تعداد نمونه‌های آموزشی در برگ مشابه: ${fa(r.samples)}</span>`;
+  renderBars(v);
+  const now=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+  historyItems.unshift({time:now,positive,confidence});historyItems=historyItems.slice(0,6);renderHistory();
+ }catch(e){alert(e.message)}
+}
+function renderBars(v){
+ const chosen=['heart_rate','pr_interval','qrs_duration','qt_interval','rr_variability','sdnn','lf_hf_ratio'];
+ const el=document.getElementById('featureBars');el.innerHTML='<div class="chart-title">مقادیر شاخص‌های منتخب در ورودی فعلی</div>';
+ chosen.forEach(k=>{const x=SCHEMA.find(a=>a.key===k),pct=(v[k]-x.min)/(x.max-x.min||1)*100;const row=document.createElement('div');row.className='barrow';row.innerHTML=`<span>${x.label}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div><b>${fa(v[k])}</b>`;el.appendChild(row)});
+}
+function renderHistory(){
+ document.getElementById('historyCount').textContent=fa(historyItems.length)+' مورد';
+ document.getElementById('history').innerHTML=historyItems.length?historyItems.map(x=>`<tr><td>${x.time}</td><td><span class="badge ${x.positive?'yes':'no'}">${x.positive?'مثبت':'منفی'}</span></td><td>${fa(x.confidence)}٪</td></tr>`).join(''):'<tr><td colspan="3" style="text-align:center">هنوز تحلیلی ثبت نشده است.</td></tr>';
+}
+function fillSample(){SCHEMA.forEach(x=>{const el=document.getElementById('f_'+x.key);if(el)el.value=Number(x.value.toFixed(3))});analyze()}
+function resetForm(){SCHEMA.forEach(x=>{const el=document.getElementById('f_'+x.key);if(el)el.value=''});document.getElementById('confidence').textContent='—';document.getElementById('gaugeProgress').style.strokeDashoffset=440;document.getElementById('resultState').textContent='آماده دریافت داده';document.getElementById('resultState').style.color='';document.getElementById('resultDesc').textContent='برای مشاهده نتیجه، اطلاعات بیمار را وارد و روی دکمه تحلیل کلیک کن.';document.getElementById('predClass').textContent='—';document.getElementById('insight').innerHTML='<b>راهنمای تحلیل</b><br>پس از اجرای تحلیل، خلاصه‌ای از نتیجه در این بخش نمایش داده می‌شود.';document.getElementById('featureBars').innerHTML='<div class="chart-title">پس از اجرای تحلیل، مقادیر شاخص‌ها اینجا نمایش داده می‌شوند.</div>'}
+document.getElementById('analyze').onclick=analyze;
+document.getElementById('sample').onclick=fillSample;
+document.getElementById('reset').onclick=resetForm;
+renderTabs();renderFields();
+
+// ---------- NEBZ PRO: patient records, export and printable report ----------
+const STORAGE_KEY='nebz_nebz_patient_records_v1';
+function getRecords(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return []}}
+function putRecords(items){localStorage.setItem(STORAGE_KEY,JSON.stringify(items))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderSavedRecords(){
+ const rows=getRecords(),q=(document.getElementById('recordSearch').value||'').trim().toLowerCase();
+ const filtered=rows.filter(r=>(r.id+' '+(r.positive?'مثبت':'منفی')).toLowerCase().includes(q));
+ const body=document.getElementById('savedRecords');
+ if(!filtered.length){body.innerHTML='<tr><td colspan="5" style="text-align:center;color:#8299b5">موردی برای نمایش وجود ندارد.</td></tr>';return}
+ body.innerHTML=filtered.map(r=>`<tr><td>${escapeHtml(r.id)}</td><td>${new Date(r.createdAt).toLocaleString('fa-IR')}</td><td><span class="badge ${r.positive?'yes':'no'}">${r.positive?'مثبت':'منفی'}</span></td><td>${fa(r.confidence)}٪</td><td><button class="table-action" data-load="${escapeHtml(r.key)}">بارگذاری</button><button class="table-action" data-delete="${escapeHtml(r.key)}">حذف</button></td></tr>`).join('');
+ body.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('این پرونده از حافظه همین مرورگر حذف شود؟')){putRecords(getRecords().filter(r=>r.key!==b.dataset.delete));renderSavedRecords()}});
+ body.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{const r=getRecords().find(x=>x.key===b.dataset.load);if(!r)return;SCHEMA.forEach(x=>{const el=document.getElementById('f_'+x.key);if(el && r.values[x.key]!==undefined)el.value=r.values[x.key]});document.getElementById('patientId').value=r.id;window.lastAnalysis={...r,createdAt:r.createdAt};showStoredResult(r);window.scrollTo({top:0,behavior:'smooth'})});
+}
+function showStoredResult(r){
+ const c=r.confidence,positive=r.positive;
+ document.getElementById('confidence').textContent=fa(c)+'٪';
+ const ring=document.getElementById('gaugeProgress');ring.style.strokeDashoffset=440-440*c/100;ring.style.stroke=positive?'#ff7189':'#4eddb4';
+ const state=document.getElementById('resultState');state.textContent=positive?'الگوی آریتمی شناسایی شد':'الگوی آریتمی شناسایی نشد';state.style.color=positive?'#ff8297':'#61e4bd';state.className='result-state';
+ document.getElementById('resultDesc').textContent='نتیجه پرونده ذخیره‌شده بارگذاری شد؛ این خروجی تشخیص پزشکی نیست.';
+ document.getElementById('predClass').textContent=positive?'۱ • مثبت':'۰ • منفی';
+ document.getElementById('insight').innerHTML=`<b>پرونده بارگذاری‌شده</b><br>شناسه: ${escapeHtml(r.id)}<br>اطمینان برگ مدل: ${fa(c)}٪`;
+ if(r.values)renderBars(r.values);
+}
+document.getElementById('saveRecord').addEventListener('click',()=>{
+ const r=window.lastAnalysis;
+ if(!r){alert('ابتدا اطلاعات بیمار را وارد و تحلیل را اجرا کن.');return}
+ const id=document.getElementById('patientId').value.trim();
+ if(!id){alert('برای ذخیره پرونده، یک شناسه بیمار وارد کن.');document.getElementById('patientId').focus();return}
+ const rows=getRecords(),record={...r,id,key:'R'+Date.now()+'_'+Math.random().toString(36).slice(2,7)};
+ rows.unshift(record);
+ try{putRecords(rows);renderSavedRecords();alert('نتیجه با موفقیت در همین مرورگر ذخیره شد.')}catch(e){alert('ذخیره‌سازی ممکن نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.')}
+});
+document.getElementById('recordSearch').addEventListener('input',renderSavedRecords);
+function downloadBlob(content,type,name){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.getElementById('exportJson').onclick=()=>downloadBlob(JSON.stringify(getRecords(),null,2),'application/json;charset=utf-8','nebz-patient-records.json');
+document.getElementById('exportCsv').onclick=()=>{
+ const rows=getRecords();if(!rows.length){alert('هنوز پرونده‌ای برای خروجی گرفتن وجود ندارد.');return}
+ const cols=['id','createdAt','positive','confidence',...SCHEMA.map(x=>x.key)];
+ const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const lines=[cols.map(quote).join(','),...rows.map(r=>cols.map(c=>quote(c==='positive'?(r[c]?'positive':'negative'):c in r?r[c]:r.values?.[c])).join(','))];
+ downloadBlob('\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8','nebz-patient-records.csv');
+};
+document.getElementById('printReport').onclick=()=>{
+ const r=window.lastAnalysis;if(!r){alert('ابتدا یک تحلیل اجرا یا پرونده ذخیره‌شده را بارگذاری کن.');return}
+ const id=document.getElementById('patientId').value.trim()||'بدون شناسه';
+ const result=r.positive?'الگوی آریتمی شناسایی شد':'الگوی آریتمی شناسایی نشد';
+ const rows=SCHEMA.map(x=>`<tr><td>${escapeHtml(x.label)}</td><td>${escapeHtml(r.values[x.key])}</td><td>${escapeHtml(x.unit)}</td></tr>`).join('');
+ document.getElementById('pdfReport').innerHTML=`<h1>گزارش تحلیل نبض | NEBZ</h1><p>گزارش آموزشی خروجی سامانه غربالگری مبتنی بر مدل</p><div class="print-result"><h2>${result}</h2><p>شناسه بیمار: ${escapeHtml(id)}</p><p>اطمینان برگ درخت مدل جانشین: ${fa(r.confidence)}٪</p><p>تاریخ گزارش: ${new Date().toLocaleString('fa-IR')}</p></div><h2>پارامترهای ثبت‌شده</h2><table><thead><tr><th>شاخص</th><th>مقدار</th><th>واحد</th></tr></thead><tbody>${rows}</tbody></table><h2>محدودیت‌ها</h2><p>این گزارش صرفاً برای آموزش و نمایش عملکرد نمونه نرم‌افزار تهیه شده است. مدل جانشین، خروجی‌های ثبت‌شده در فایل داده را تقریب می‌زند و جایگزین مدل اصلی SPSS یا ارزیابی متخصص نیست. این گزارش تشخیص پزشکی، تعیین خطر بالینی یا توصیه درمانی ارائه نمی‌کند.</p>`;
+ window.print();
+};
+renderSavedRecords();
+
+</script>
+</body></html>
